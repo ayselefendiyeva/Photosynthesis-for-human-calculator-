@@ -1,0 +1,36 @@
+h = 6.62607015e-34
+c = 2.99792458e8
+λ = float(input("Enter your value of wavelength in nanometers.:")) *1e-9
+N_a = 6.022e23
+
+print("These are constants and variables used in this calculator:")
+print(f"Planck's constant equals {h} J•s.")
+print(f"Speed of light equals {c} m/s.")
+print(f"Wavelength of light rays equals {λ} m.")
+print(f"It's the amount of participles in one mole of substance {N_a}.")
+
+# 1. Energy of one photon.
+E_photon = h * c / λ
+print(f"Energy of one photon hc/λ = {E_photon: .3e}")
+
+#2. Energy per mole of photons.
+E_Mole = E_photon * N_a
+print(f"Energy per mole of photons equals {E_Mole: .3e}.")
+
+#3. Energy per mole of photons in kilocalories.
+E_Mole_Calories = E_Mole / 4184
+print(f"Energy per mole of photons in kcal equals {E_Mole_Calories: .3e} kcal.")
+
+#4. The amount of Joules necessary for people(Enter your number.)
+E_Need_J = float(input("Enter the amount of calories you need to transfer them in Joules.:")) * 4184
+print(f"The amount of Joules necessary for people is {E_Need_J} Joules.")
+
+#5. Number of photons required.
+n_mol_photons = E_Need_J / E_Mole
+print(f"Number of photons in moles required daily equals {n_mol_photons} moles.")
+
+#6. Required leaf area for entered efficiency in "%" and entered MJ/ m²•day insolation.
+insolation = float(input("Enter insolation in MJ/m²•day:")) * 1e6
+efficiency = int(input("Enter efficiency in percents:")) / 100
+area_m2 = E_Need_J / (insolation * efficiency)
+print(f"Required leaf area equals {area_m2: .2f} m².")
